@@ -13,8 +13,7 @@ import { Loader } from "@/components/Loader/Loader";
 import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 import { ErrorMessageEmpty } from "@/components/ErrorMessageEmpty/ErrorMessageEmpty";
 import NoteList from "@/components/NoteList/NoteList";
-import { Modal } from "@/components/Modal/Modal";
-import { NoteForm } from "@/components/NoteForm/NoteForm";
+import Link from "next/link";
 import { fetchNotes } from "@/lib/api";
 import { SearchBox } from "@/components/SearchBox/SearchBox";
 
@@ -26,7 +25,6 @@ interface NotesClientProps {
 export default function NotesClient({ initialData, tag }: NotesClientProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [query, setQuery] = useState("");
-  const [isOpenModal, setIsOpenModal] = useState(false);
 
   const { data, isError, isLoading, isSuccess, refetch } = useQuery({
     queryKey: ["notes", query, currentPage, tag],
@@ -44,12 +42,6 @@ export default function NotesClient({ initialData, tag }: NotesClientProps) {
 
   const totalPages = data?.totalPages ?? 0;
   const notes = data?.notes ?? [];
-
-  const handleCreateNote = () => {
-    setIsOpenModal(true);
-  };
-
-  const handleCloseModal = () => setIsOpenModal(false);
 
   const handleChange = useDebouncedCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -76,9 +68,9 @@ export default function NotesClient({ initialData, tag }: NotesClientProps) {
             }}
           />
         )}
-        <button onClick={handleCreateNote} className={css.button}>
+        <Link href="/notes/action/create" className={css.button}>
           Create note +
-        </button>
+        </Link>
       </div>
 
       {isLoading && <Loader />}
@@ -106,12 +98,6 @@ export default function NotesClient({ initialData, tag }: NotesClientProps) {
       {isSuccess && notes.length === 0 && <ErrorMessageEmpty />}
 
       {isSuccess && notes.length > 0 && <NoteList notes={notes} />}
-
-      {isOpenModal && (
-        <Modal onClose={handleCloseModal}>
-          <NoteForm onClose={handleCloseModal} />
-        </Modal>
-      )}
     </div>
   );
 }

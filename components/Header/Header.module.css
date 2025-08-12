@@ -3,19 +3,25 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background-color: #333;
-  color: white;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--surface), transparent 35%),
+    transparent
+  );
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.02) inset;
 }
 
 .header a {
   text-decoration: none;
-  color: white;
+  color: var(--text);
   font-size: 1.5rem;
   font-weight: bold;
+  transition: color 0.2s ease;
 }
 
 .header a:hover {
-  color: #ddd;
+  color: var(--primary);
 }
 
 .navigation {
@@ -34,11 +40,18 @@
 
 .navigation li a {
   text-decoration: none;
-  color: white;
+  color: var(--text);
   font-size: 1rem;
   padding: 0.5rem 0;
+  transition: color 0.2s ease;
 }
 
 .navigation li a:hover {
-  color: #ddd;
+  color: var(--primary);
+}
+
+.navigation li a:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--primary), #fff 20%);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
 }

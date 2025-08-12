@@ -5,6 +5,7 @@ import {
 } from "@tanstack/react-query";
 import { fetchNoteById } from "@/lib/api";
 import NoteDetailsClient from "./NoteDetails.client";
+import type { Metadata } from "next";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -36,3 +37,45 @@ const NoteDetails = async ({ params }: Props) => {
 };
 
 export default NoteDetails;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  try {
+    const note = await fetchNoteById(id);
+    const title = `${note.title} - NoteHub`;
+    const description = note.content
+      ? note.content.slice(0, 120)
+      : `View details for note: ${note.title}`;
+    const url = `/notes/${encodeURIComponent(id)}`;
+
+    return {
+      title,
+      description,
+      openGraph: {
+        title,
+        description,
+        url,
+        images: [
+          {
+            url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+          },
+        ],
+      },
+    };
+  } catch {
+    return {
+      title: "Note details - NoteHub",
+      description: "View details of your note on NoteHub.",
+      openGraph: {
+        title: "Note details - NoteHub",
+        description: "View details of your note on NoteHub.",
+        url: `/notes/${encodeURIComponent(id)}`,
+        images: [
+          {
+            url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+          },
+        ],
+      },
+    };
+  }
+}

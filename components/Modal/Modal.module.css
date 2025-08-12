@@ -4,7 +4,8 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(33, 37, 41, 0.6);
+  background: rgba(2, 6, 12, 0.6);
+  backdrop-filter: blur(8px) saturate(140%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -14,6 +15,20 @@
 
 .modal {
   position: relative;
-  /* Стилі для контенту модального вікна вже є в NotePreview.module.css */
-  /* Тут ми лише забезпечуємо базовий контейнер */
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.16s ease-out;
+}
+
+@keyframes modalIn {
+  from {
+    transform: translateY(4px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
 }
